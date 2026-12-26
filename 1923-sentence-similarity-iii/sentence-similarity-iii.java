@@ -1,18 +1,16 @@
 class Solution {
-    public boolean areSentencesSimilar(String sentence1, String sentence2) {
-        String[] w1 = sentence1.split(" ");
-        String[] w2 = sentence2.split(" ");
-        int n = w1.length;
-        int m = w2.length;
-        int prefix = 0;
-        while (prefix < n && prefix < m && w1[prefix].equals(w2[prefix])) {
-            prefix++;
-        }
-        int suffix = 0;
-        while (suffix < n - prefix && suffix < m - prefix
-                && w1[n - 1 - suffix].equals(w2[m - 1 - suffix])) {
-            suffix++;
-        }
-        return prefix + suffix == Math.min(n, m);
+    public boolean areSentencesSimilar(String s1, String s2) 
+    {
+        String[] a = s1.split(" ");
+        String[] b = s2.split(" ");
+        int i = 0, j = 0;
+        int n = a.length, m = b.length;
+        while(i < n && i < m && a[i].equals(b[i]))
+            i++;
+
+        while(j < n-i && j < m-i &&
+              a[n-1-j].equals(b[m-1-j]))
+            j++;
+        return i+j == Math.min(n,m);
     }
 }
